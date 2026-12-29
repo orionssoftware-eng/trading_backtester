@@ -1,0 +1,29 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Dati grezzi, cache e output (rigenerabili / enormi)
+download/
+cache/
+backup/
+data/
+reports/
+*.parquet
+*.pkl
+anomalies_*.csv
+
+# Snapshot pre-git (i backup datati)
+* - 2*.py
+
+# Temporanei
+dk_trades_*.json
+*.tmp
+node_modules/
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
