@@ -20,11 +20,87 @@ $$$$$$$  |$$ |  $$ |\$$$$$$  |$$ | \$$\    $$ |   $$$$$$$$\ \$$$$$$  |  $$ |   $
 \_______/ \__|  \__| \______/ \__|  \__|   \__|   \________| \______/   \__|   \________|\__|  \__|
 ```
 
+```text
+
+Professional backtesting engine for Dukascopy data.
+Bar-based signals - Tick-by-tick execution - External strategies.
+
+> **Note on formatting:** Every ASCII block in this document is wrapped in a code fence to prevent GitHub from collapsing the lines. Keep the fences intact when editing the file.
+
+```
+
+```text
+## Table of Contents
+
+1. [Features](#1-features)
+2. [Architecture](#2-architecture)
+3. [Installation and Dependencies](#3-installation-and-dependencies)
+4. [Quick Start: GUI Batch File](#4-quick-start-gui-batch-file)
+5. [Usage: GUI and CLI](#5-usage-gui-and-cli)
+6. [External Strategies](#6-external-strategies)
+7. [Prop Trading](#7-prop-trading)
+8. [Tick-by-Tick Execution](#8-tick-by-tick-execution)
+9. [Reports and Analysis](#9-reports-and-analysis)
+10. [Project Structure](#10-project-structure)
+11. [Requirements, Limitations, and Conventions](#11-requirements-limitations-and-conventions)
+
+## 1. Features
+
+**Backtesting Engine**
+- **BAR** (candle) or **TICK-by-TICK** hybrid execution
+- Parquet/Pickle cache with hash-based keys (path + size + mtime)
+- Real costs: slippage (entry only), commissions per lot/side, overnight swaps with 22:00 rollover
+- Multi-timeframe support declared by strategies (`REQUIRED_TFS`)
+- External strategies as Python plugins in the `strategy/` folder
+
+**Advanced Analysis**
+- Detailed CSV trade reports with metadata and full statistics
+- MAE (Maximum Adverse Excursion): worst floating PnL per trade, including swaps and commissions
+- Daily, maximum (trailing or static), and floating drawdowns
+- Win rate, profit factor, expectancy, CAGR, best/worst days
+
+**User Interface**
+- Modern CustomTkinter GUI with collapsible sections and live headers
+- Integrated tick downloader (`dukascopy-node` via npx), single or massive
+- Real-time progress bars, ETA, and CLI log
+- Dynamic strategy parameters generated directly from files in `strategy/`
+
+**Performance**
+- Chunk-based tick reading (500,000 rows), constant memory footprint
+- RAM + Disk cache, preventing unnecessary rebuilds
+- Vectorized numpy tick engine with diagnostic counters
+
+```
+
+## 2. Architecture
+
+```text
+DOWNLOADER (GUI)  -->  RAW tick CSV in download/
+        |
+        v
+CACHE (dukascopy_cache.py)
+  RAM -> Parquet -> build from tick (bid resample, logged anomalies)
+        |
+        v
+STRATEGIES (strategy/*.py)
+  build_signals(ctx) -> list of signals {dt, side, sl?, tp?}
+        |
+        v
+ENGINE (dukascopy_backtest.py)
+  BAR or TICK execution + Prop Guard + costs + MAE + margins
+        |
+        v
+OUTPUT
+  CLI log, GUI table, single CSV report, JSON, massive summary CSV
+
+```
+```text
+
 Motore di backtesting per dati Dukascopy: segnali su barre, esecuzione
 tick-by-tick, strategie esterne come plugin Python.
 
 > Nota grafica: ogni blocco ASCII di questo documento vive dentro un fence
-> ``` perche' GitHub altrimenti collassa le righe. Mantieni i fence quando
+> perche' GitHub altrimenti collassa le righe. Mantieni i fence quando
 > modifichi il file.
 
 ## Indice
@@ -71,7 +147,7 @@ tick-by-tick, strategie esterne come plugin Python.
 - Lettura tick a chunk da 500.000 righe, memoria costante
 - Cache RAM + disco, nessun rebuild inutile
 - Tick engine vettorizzato numpy con contatori diagnostici
-
+```
 ## 2. Architettura
 
 ```text
@@ -93,7 +169,7 @@ MOTORE (dukascopy_backtest.py)
 OUTPUT
   log CLI, tabella GUI, report CSV singolo, JSON, CSV riepilogo massivo
 ```
-
+```text
 ## 3. Installazione e dipendenze
 
 1. Python 3.10 o superiore: <https://www.python.org/downloads/>
@@ -101,7 +177,7 @@ OUTPUT
 2. Repository:
 
    ```bash
-   git clone https://github.com/orionssoftware-eng/dukascopy.git
+   git clone https://github.com/orionssoftware-eng/trading_backtester.git
    cd dukascopy
    ```
 
